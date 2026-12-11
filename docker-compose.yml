@@ -5,9 +5,7 @@ services:
     environment:
       POSTGRES_DB: idroid_cloud
       POSTGRES_USER: idroid
-      POSTGRES_PASSWORD: idroid
-    ports:
-      - "5432:5432"
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run npm run setup to generate a local .env file}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -22,8 +20,9 @@ services:
       dockerfile: docker/api.Dockerfile
     restart: unless-stopped
     environment:
-      DATABASE_URL: postgresql://idroid:idroid@postgres:5432/idroid_cloud
-      JWT_SECRET: ${JWT_SECRET:-change-this-secret-before-production}
+      NODE_ENV: production
+      DATABASE_URL: postgresql://idroid:${POSTGRES_PASSWORD:?Run npm run setup to generate a local .env file}@postgres:5432/idroid_cloud
+      JWT_SECRET: ${JWT_SECRET:?Run npm run setup to generate a local .env file}
       CORS_ORIGIN: http://localhost:8080
       STORAGE_DIR: /data
       APP_URL: ${APP_URL:-http://localhost:8080}
@@ -40,7 +39,7 @@ services:
     volumes:
       - storage_data:/data
     ports:
-      - "4000:4000"
+      - "127.0.0.1:4000:4000"
 
   web:
     build:
@@ -50,7 +49,7 @@ services:
     depends_on:
       - api
     ports:
-      - "8080:80"
+      - "127.0.0.1:8080:80"
 
 volumes:
   postgres_data:
