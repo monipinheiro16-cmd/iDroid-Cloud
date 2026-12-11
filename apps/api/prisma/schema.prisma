@@ -1,0 +1,171 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String   @id @default(cuid())
+  email            String   @unique
+  passwordHash     String
+  displayName      String
+  emailVerifiedAt  DateTime?
+  storageUsed      BigInt   @default(0)
+  storageQuota     BigInt   @default(5368709120)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  sessions         Session[]
+  devices          Device[]
+  files            CloudFile[]
+  backups          Backup[]
+  syncItems        SyncItem[]
+  apps             StoreApp[]
+  pushSubscriptions PushSubscription[]
+  notifications    Notification[]
+  tokens           Token[]
+}
+
+model Token {
+  id        String   @id @default(cuid())
+  userId    String
+  type      String
+  valueHash String   @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  userId       String
+  refreshHash  String   @unique
+  userAgent    String?
+  ipAddress    String?
+  expiresAt    DateTime
+  revokedAt    DateTime?
+  createdAt    DateTime @default(now())
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Device {
+  id            String   @id @default(cuid())
+  userId        String
+  activationKey String   @unique
+  name          String
+  platform      String
+  model         String?
+  osVersion     String?
+  active        Boolean  @default(true)
+  lastSeenAt    DateTime @default(now())
+  createdAt     DateTime @default(now())
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  activity      DeviceActivity[]
+}
+
+model DeviceActivity {
+  id        String   @id @default(cuid())
+  deviceId  String
+  action    String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  device    Device   @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+}
+
+model CloudFile {
+  id          String    @id @default(cuid())
+  userId      String
+  parentId    String?
+  name        String
+  isFolder    Boolean   @default(false)
+  mimeType    String?
+  size        BigInt    @default(0)
+  sha256      String?
+  diskPath    String?
+  deletedAt   DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parent      CloudFile? @relation("FileTree", fields: [parentId], references: [id])
+  children    CloudFile[] @relation("FileTree")
+  @@index([userId, parentId, deletedAt])
+}
+
+model Backup {
+  id          String   @id @default(cuid())
+  userId      String
+  name        String
+  description String?
+  diskPath    String
+  size        BigInt
+  sha256      String
+  status      String   @default("completed")
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model SyncItem {
+  id        String   @id @default(cuid())
+  userId    String
+  key       String
+  value     Json
+  revision  Int      @default(1)
+  deletedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  changes   SyncChange[]
+  @@unique([userId, key])
+}
+
+model SyncChange {
+  id        String   @id @default(cuid())
+  itemId    String
+  deviceId  String?
+  revision  Int
+  value     Json
+  createdAt DateTime @default(now())
+  item      SyncItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+}
+
+model PushSubscription {
+  id       String   @id @default(cuid())
+  userId   String
+  deviceId String?
+  endpoint String   @unique
+  p256dh   String
+  auth     String
+  createdAt DateTime @default(now())
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String
+  body      String
+  data      Json?
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model StoreApp {
+  id          String   @id @default(cuid())
+  ownerId     String
+  slug        String   @unique
+  name        String
+  description String
+  iconUrl     String?
+  packagePath String?
+  packageSha  String?
+  size        BigInt   @default(0)
+  version     String   @default("1.0.0")
+  published   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  owner       User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+}
