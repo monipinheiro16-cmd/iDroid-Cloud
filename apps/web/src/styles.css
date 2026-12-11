@@ -2,6 +2,7 @@
 * { box-sizing:border-box; }
 body { margin:0; min-width:320px; min-height:100vh; background:radial-gradient(circle at 80% 0,#10243e 0,transparent 32%),#07101d; }
 button,input { font:inherit; }
+textarea { width:100%;border:1px solid #263d57;border-radius:8px;background:#091522;color:#fff;padding:12px 13px;resize:vertical;font:inherit; }
 button,a { cursor:pointer; }
 a { color:#68aaff; text-decoration:none; }
 .shell { display:grid; grid-template-columns:230px minmax(0,1fr); min-height:100vh; }
@@ -24,6 +25,7 @@ h1 { margin:4px 0 0;font-size:30px;letter-spacing:-.04em; }
 .progress { height:6px;border-radius:10px;background:#1b2d42;margin-top:8px;overflow:hidden }.progress i { display:block;height:100%;background:#4e9cff;border-radius:10px }
 .primary,.secondary,.card-actions button,.danger,.button { border:0;border-radius:8px;padding:10px 14px;font-weight:700; }
 .primary { background:#4b91ff;color:#06101d }.secondary,.card-actions button,.button { background:#1a2e45;color:#dceaff }
+.header-actions { display:flex;gap:8px;flex-wrap:wrap }
 .danger { background:#401e29;color:#ff9aab }
 .auth-page { min-height:100vh;display:grid;place-items:center;padding:20px }
 .auth-card { width:min(420px,100%);padding:32px;background:#0d1b2ae8;border:1px solid #213650;border-radius:16px;box-shadow:0 24px 80px #0007 }
@@ -32,6 +34,7 @@ label { display:flex;flex-direction:column;gap:8px;color:#9fb0c5;font-size:13px;
 input { width:100%;border:1px solid #263d57;border-radius:8px;background:#091522;color:#fff;padding:12px 13px;outline:none }
 input:focus { border-color:#4b91ff;box-shadow:0 0 0 3px #4b91ff18 }
 .auth-card .primary { width:100%;margin-top:8px }.muted { color:#8495a9;text-align:center }.alert { color:#ffabb8;background:#3a1c25;border-radius:8px;padding:10px;margin-bottom:8px }
+.notice { color:#bcd8ff;background:#152a42;border:1px solid #294666;border-radius:8px;padding:12px;margin:12px 0 }
 .card-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:14px }.card-grid .panel { padding:18px }.card-head,.card-actions,.file-row { display:flex;align-items:center;justify-content:space-between;gap:10px }
 .status { color:#67d6a2;font-size:12px }.status.off { color:#9aaabd }.card-actions { margin-top:18px }.card-actions a { text-align:center }
 .form-row { display:flex;gap:10px;padding:12px;margin-bottom:14px }.form-row input { min-width:120px }.form-row button { white-space:nowrap }
@@ -41,4 +44,4 @@ input:focus { border-color:#4b91ff;box-shadow:0 0 0 3px #4b91ff18 }
 .app-icon { width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#4b91ff,#69e1d2);display:grid;place-items:center;color:#07101d;font-size:24px;font-weight:900;margin-bottom:12px }.app-card p { color:#97a7ba;height:44px;overflow:hidden }.app-card .card-actions { gap:8px }
 .settings-form { max-width:620px;padding:24px }.settings-form input { max-width:420px }.success { color:#67d6a2;margin-top:12px }
 @media(max-width:900px){.shell{grid-template-columns:72px minmax(0,1fr)}aside{padding:18px 8px}.brand b,nav a:not(.active){font-size:0}nav a{justify-content:center}.brand{padding:4px 8px 22px}.brand b{display:none}.icon{font-size:18px}nav a{font-size:0}.logout{font-size:0}.stats{grid-template-columns:1fr}.card-grid{grid-template-columns:1fr 1fr}main{padding:28px 20px}}
-@media(max-width:600px){.shell{display:block}aside{position:static;width:100%;height:auto;flex-direction:row;align-items:center;overflow-x:auto}.brand{padding:0 8px 0 0}nav{flex-direction:row}.logout{display:none}main{padding:24px 14px}.card-grid{grid-template-columns:1fr}header{align-items:flex-start;gap:12px}.form-row{flex-direction:column}.file-row{flex-wrap:wrap}}
+@media(max-width:600px){.shell{display:block}aside{position:static;width:100%;height:auto;flex-direction:row;align-items:center;overflow-x:auto}.brand{padding:0 8px 0 0}nav{flex-direction:row}.logout{display:none}main{padding:24px 14px}.card-grid{grid-template-columns:1fr}header{align-items:flex-start;gap:12px;flex-wrap:wrap}.form-row{flex-direction:column}.file-row{flex-wrap:wrap}.header-actions{width:100%}}

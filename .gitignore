@@ -4,6 +4,7 @@ dist/
 apps/api/.env
 apps/api/storage/
 storage/
+.data/
 *.log
 *.tsbuildinfo
 .DS_Store

@@ -1,0 +1,33 @@
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/typescript-node:1-22-bookworm
+    command: sleep infinity
+    environment:
+      DATABASE_URL: postgresql://postgres@db:5432/idroid_cloud
+      PORT: 4000
+      STORAGE_DIR: /workspaces/idroid-cloud/.data
+      CORS_ORIGIN: http://localhost:5173
+      APP_URL: http://localhost:5173
+    volumes:
+      - ..:/workspaces/idroid-cloud:cached
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: idroid_cloud
+      POSTGRES_USER: postgres
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - codespaces_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d idroid_cloud"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  codespaces_postgres_data:

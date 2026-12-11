@@ -1,17 +1,38 @@
 {
   "name": "idroid-cloud",
   "private": true,
-  "workspaces": ["apps/*", "packages/*"],
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
     "dev": "npm run dev --workspace=apps/api",
     "build": "npm run build --workspace=apps/api && npm run build --workspace=apps/web && npm run build --workspace=packages/sdk",
+    "lint": "eslint apps/api/src apps/api/tests apps/web/src packages/sdk/src scripts",
     "test": "npm run test --workspace=apps/api",
     "start": "npm run start --workspace=apps/api",
     "web:dev": "npm run dev --workspace=apps/web",
-    "db:migrate": "npm run db:migrate --workspace=apps/api",
-    "db:deploy": "npm run db:deploy --workspace=apps/api",
-    "db:seed": "npm run db:seed --workspace=apps/api"
+    "setup": "node scripts/setup.mjs",
+    "codespaces": "node scripts/codespaces.mjs",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:seed": "prisma db seed",
+    "db:generate": "prisma generate"
   },
-  "engines": {"node": ">=20"},
-  "license": "Apache-2.0"
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "type": "module",
+  "overrides": {
+    "effect": "3.22.1"
+  },
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "typescript-eslint": "^8.75.0"
+  }
 }

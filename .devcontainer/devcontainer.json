@@ -1,0 +1,24 @@
+{
+  "name": "iDroid Cloud",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/idroid-cloud",
+  "shutdownAction": "stopCompose",
+  "remoteUser": "node",
+  "updateRemoteUserUID": true,
+  "forwardPorts": [5173, 4000],
+  "portsAttributes": {
+    "5173": {
+      "label": "iDroid Cloud panel",
+      "visibility": "private",
+      "onAutoForward": "openBrowser"
+    },
+    "4000": {
+      "label": "iDroid Cloud API",
+      "visibility": "private",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": "npm run setup && npm ci && npm run db:generate && npm run db:deploy",
+  "postStartCommand": "bash -lc 'npm run codespaces > /tmp/idroid-codespaces.log 2>&1 &'"
+}
